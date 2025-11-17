@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Containers\{{section-name}}\{{container-name}}\Tests\Functional\API;
+
+use App\Containers\{{section-name}}\{{container-name}}\Models\{{model}};
+use App\Containers\{{section-name}}\{{container-name}}\Tests\Functional\ApiTestCase;
+use App\Containers\{{section-name}}\{{container-name}}\UI\API\Controllers\Delete{{model}}Controller;
+use App\Containers\AppSection\User\Models\User;
+use PHPUnit\Framework\Attributes\CoversNothing;
+
+#[CoversNothing]
+final class {{class-name}} extends ApiTestCase
+{
+    public function testDeleteExisting{{model}}(): void
+    {
+        $this->actingAs(User::factory()->createOne());
+        ${{_model}} = {{model}}::factory()->createOne();
+
+        $response = $this->deleteJson(action(Delete{{model}}Controller::class, ['id' => ${{_model}}->getHashedKey()]));
+
+        $response->assertNoContent();
+    }
+}

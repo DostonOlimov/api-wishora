@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Containers\{{section-name}}\{{container-name}}\Tests\Functional\API;
+
+use App\Containers\{{section-name}}\{{container-name}}\Models\{{model}};
+use App\Containers\{{section-name}}\{{container-name}}\Tests\Functional\ApiTestCase;
+use App\Containers\{{section-name}}\{{container-name}}\UI\API\Controllers\List{{models}}Controller;
+use App\Containers\AppSection\User\Models\User;
+use Illuminate\Testing\Fluent\AssertableJson;
+use PHPUnit\Framework\Attributes\CoversNothing;
+
+#[CoversNothing]
+final class {{class-name}} extends ApiTestCase
+{
+    public function testList{{models}}ByAdmin(): void
+    {
+        $this->actingAs(User::factory()->createOne());
+        {{model}}::factory()->count(2)->create();
+
+        $response = $this->getJson(action(List{{models}}Controller::class));
+
+        $response->assertOk();
+        $response->assertJson(
+            static fn (AssertableJson $json) =>
+                $json->has('data', 2)
+                    ->etc()
+        );
+    }
+}

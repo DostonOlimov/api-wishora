@@ -1,0 +1,15 @@
+<?php
+
+namespace App\Containers\{{section-name}}\{{container-name}}\UI\{{user-interface}}\Controllers;
+
+use App\Containers\{{section-name}}\{{container-name}}\UI\{{user-interface}}\Requests\Edit{{model}}Request;
+use App\Ship\Parents\Controllers\WebController;
+use Illuminate\View\View;
+
+final class {{class-name}} extends WebController
+{
+    public function __invoke(Edit{{model}}Request $request): View
+    {
+        return view('placeholder');
+    }
+}

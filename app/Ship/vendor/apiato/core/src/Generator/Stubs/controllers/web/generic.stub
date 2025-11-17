@@ -1,0 +1,9 @@
+<?php
+
+namespace App\Containers\{{section-name}}\{{container-name}}\UI\{{user-interface}}\Controllers;
+
+use App\Ship\Parents\Controllers\{{base-controller}};
+
+final class {{class-name}} extends {{base-controller}}
+{
+}

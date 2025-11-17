@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Containers\{{section-name}}\{{container-name}}\Tests\Functional\API;
+
+use App\Containers\{{section-name}}\{{container-name}}\Models\{{model}};
+use App\Containers\{{section-name}}\{{container-name}}\Tests\Functional\ApiTestCase;
+use App\Containers\{{section-name}}\{{container-name}}\UI\API\Controllers\Find{{model}}ByIdController;
+use App\Containers\AppSection\User\Models\User;
+use Illuminate\Testing\Fluent\AssertableJson;
+use PHPUnit\Framework\Attributes\CoversNothing;
+
+#[CoversNothing]
+final class {{class-name}} extends ApiTestCase
+{
+    public function testFind{{model}}(): void
+    {
+        $this->actingAs(User::factory()->createOne());
+        ${{_model}} = {{model}}::factory()->createOne();
+
+        $response = $this->getJson(action(Find{{model}}ByIdController::class, ['id' => ${{_model}}->getHashedKey()]));
+
+        $response->assertOk();
+        $response->assertJson(
+            fn (AssertableJson $json) =>
+                $json->has('data')
+                    ->where('data.id', ${{_model}}->getHashedKey())
+                    ->etc()
+        );
+    }
+}

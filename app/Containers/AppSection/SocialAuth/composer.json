@@ -1,0 +1,15 @@
+{
+    "name": "apiato/social-auth",
+    "description": "Social Authentication Container for Apiato",
+    "type": "apiato-container",
+    "require": {
+        "laravel/socialite": "^5.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\Containers\\AppSection\\SocialAuth\\": "/"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
