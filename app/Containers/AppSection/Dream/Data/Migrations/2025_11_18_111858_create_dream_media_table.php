@@ -7,14 +7,16 @@ use Illuminate\Support\Facades\Schema;
 return new class() extends Migration {
     public function up(): void
     {
-        Schema::create('dreams', static function (Blueprint $table) {
+        Schema::create('dream.dream_media', static function (Blueprint $table) {
             $table->id();
+            $table->foreignId('dream_id')->constrained('dream.dreams')->onDelete('cascade');
+            $table->foreignId('file_id')->constrained('files')->onDelete('cascade');
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('dreams');
+        Schema::dropIfExists('dream.dream_media');
     }
 };
